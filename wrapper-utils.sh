@@ -165,7 +165,7 @@ launch_cb() {
 
     show_progress 'Launching ControllerBuddy...'
 
-    flatpak run "$cb_app_id" -autostart local -profile "$cb_profile_json" -tray &
+    flatpak run --unset-env=LC_ALL "$cb_app_id" -autostart local -profile "$cb_profile_json" -tray &
     local -r cb_pid=$!
     exec_on_exit "flatpak kill $cb_app_id"
 
