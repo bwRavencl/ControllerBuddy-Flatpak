@@ -22,16 +22,12 @@ check_dep() {
 
     if [[ $target == lib* ]]
     then
-        bypass_steam_runtime ldconfig -p | grep -qF "$target "
+        ldconfig -p | grep -qF "$target "
     else
         # shellcheck disable=SC2016
-        bypass_steam_runtime bash -c 'type -P "$1"' _ "$target" >/dev/null 2>&1
+        bash -c 'type -P "$1"' _ "$target" >/dev/null 2>&1
     fi
     check_retval "Failed to locate <tt><small>$target</small></tt>\nPlease check that $name is installed."
-}
-
-python3() {
-    bypass_steam_runtime python3 "$@"
 }
 
 resolve_config_dir_name() {
