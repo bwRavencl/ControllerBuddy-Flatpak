@@ -181,7 +181,7 @@ jobs:
           Homepage=$REPO_HOMEPAGE
           Icon=$REPO_ICON_URL
           IsRuntime=false
-          SuggestRemoteName=$REPO_TITLE
+          SuggestRemoteName=${REPO_TITLE,,}
           GPGKey=$gpg_key
           EOF
       - name: Generate CNAME
