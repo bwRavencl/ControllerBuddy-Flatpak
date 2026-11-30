@@ -49,6 +49,7 @@ modules:
       - |
         cp -R ControllerBuddy/* /app/ &&
         install -Dm 755 launch.sh -t /app/bin &&
+        install -Dm 644 setup.sh -t /app/bin &&
         install -Dm 755 dosbox-wrapper.sh -t /app/share &&
         install -Dm 755 proton-wrapper.sh -t /app/share &&
         install -Dm 644 wrapper-utils.sh -t /app/share &&
@@ -95,6 +96,8 @@ modules:
             https://raw.githubusercontent.com/bwRavencl/ControllerBuddy/refs/tags/$version/icon/icon.svg
       - type: file
         path: launch.sh
+      - type: file
+        path: setup.sh
       - type: file
         path: dosbox-wrapper.sh
       - type: file
