@@ -111,5 +111,5 @@ modules:
       - type: git
         url: https://github.com/bwRavencl/ControllerBuddy-Profiles.git
         branch: '1.12'
-        commit: f465f6c6f64d48b36b50e360c6437c1123cd0660
+        commit: bc373880ae17815370925b2998591bd93f5609f1
         dest: ControllerBuddy-Profiles
