@@ -17,6 +17,7 @@ finish-args:
   - --talk-name=org.freedesktop.ScreenSaver
   - --talk-name=org.gnome.ScreenSaver
   - --talk-name=org.gnome.Shell.Extensions
+  - --talk-name=org.kde.kglobalaccel
   - --talk-name=org.kde.StatusNotifierItem
   - --talk-name=org.kde.StatusNotifierWatcher
 modules:
