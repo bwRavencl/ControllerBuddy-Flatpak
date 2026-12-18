@@ -62,7 +62,7 @@ markup_escape() {
     s=${s//</&lt;}
     s=${s//>/&gt;}
 
-    printf '%s' "$s"
+    printf %s "$s"
 }
 
 show_message() {
@@ -100,7 +100,7 @@ show_progress() {
 close_progress() {
     if [[ -n $zenity_fd ]]
     then
-        (echo "100" >&"$zenity_fd") 2>/dev/null
+        (echo 100 >&"$zenity_fd") 2>/dev/null
         exec {zenity_fd}>&-
         unset zenity_fd
     fi

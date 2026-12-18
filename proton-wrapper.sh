@@ -92,7 +92,7 @@ show_progress 'Adding joystick overrides...'
 
 reg_file=$(mktemp -p '' joysticks-XXXX.reg) &&
 readonly reg_file &&
-rm_reg_cmd="rm -f $(printf '%q' "$reg_file")" &&
+rm_reg_cmd="rm -f $(printf %q "$reg_file")" &&
 readonly rm_reg_cmd &&
 exec_on_exit "$rm_reg_cmd" &&
 python3 - <<'EOF' "$reg_file" &&
@@ -198,7 +198,7 @@ if len(sys.argv) > 1:
     print(f"Wrote registry file: {path}")
 EOF
 
-flatpak run --filesystem="$reg_file":ro "$protontricks_app_id" -c "wine reg import $(printf '%q' "$reg_file") && wineserver -w" "$SteamAppId"
+flatpak run --filesystem="$reg_file":ro "$protontricks_app_id" -c "wine reg import $(printf %q "$reg_file") && wineserver -w" "$SteamAppId"
 check_retval 'Failed to add joystick registry overrides'
 rm -f "$reg_file"
 remove_on_exit "$rm_reg_cmd"
