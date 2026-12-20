@@ -63,8 +63,8 @@ modules:
         only-arches:
           - x86_64
         url: 
-          https://github.com/bwRavencl/ControllerBuddy/releases/download/1.12.41-9470440c/ControllerBuddy-linux-x86-64-1.12.41-9470440c.tgz
-        sha256: 1efd48340f5e7715e46e15d804de880864e04fb1461752f57dbfe16300b7552e
+          https://github.com/bwRavencl/ControllerBuddy/releases/download/1.12.42-708f43cc/ControllerBuddy-linux-x86-64-1.12.42-708f43cc.tgz
+        sha256: dad55ca953079935d2b3756f0db9da47ae3504a7e80512e9cfcefc98141d6902
         strip-components: 0
         x-checker-data:
           type: anitya
@@ -76,8 +76,8 @@ modules:
         only-arches:
           - aarch64
         url: 
-          https://github.com/bwRavencl/ControllerBuddy/releases/download/1.12.41-9470440c/ControllerBuddy-linux-aarch64-1.12.41-9470440c.tgz
-        sha256: d921096e91e23478061221013eaac9d78879218e595f529ac6db9a7571f60502
+          https://github.com/bwRavencl/ControllerBuddy/releases/download/1.12.42-708f43cc/ControllerBuddy-linux-aarch64-1.12.42-708f43cc.tgz
+        sha256: aff9231bc0fea766f7e6f59370346d83e71e1d91b6abc5ff3828959737021bda
         strip-components: 0
         x-checker-data:
           type: anitya
