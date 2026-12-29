@@ -28,7 +28,7 @@ jobs:
           persist-credentials: false
           submodules: true
       - name: Flatpak External Data Checker
-        uses: docker://ghcr.io/flathub-infra/flatpak-external-data-checker:latest@sha256:6f8c8ec60978d5608adb31c5367778642e5e2eff6466896cb6f193b33944d856
+        uses: docker://ghcr.io/flathub-infra/flatpak-external-data-checker:latest@sha256:a8b777a17dbcadd12d38f2ea687a189a728b4901b8e5fa1030f13d728fa24e19
         env:
           GIT_AUTHOR_NAME: Flatpak External Data Checker
           GIT_COMMITTER_NAME: Flatpak External Data Checker
