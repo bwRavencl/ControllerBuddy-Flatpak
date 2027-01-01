@@ -1,4 +1,4 @@
-name: Update Flatpak External Data Checker
+name: Update Images
 
 on:
   schedule:
@@ -13,19 +13,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  update-checker:
+  update-image:
     runs-on: ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: flatpak-external-data-checker
+            workflow_file: .github/workflows/update-manifest.yml
+            image_path: .jobs.update-manifest.steps[].uses | select(. == "docker://ghcr.io/flathub-infra/flatpak-external-data-checker:*")
+          - name: flatpak-github-actions
+            workflow_file: .github/workflows/build-deploy.yml
+            image_path: .jobs.build.container.image
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
-      - name: Check for Flatpak External Data Checker Update and Open PR
+      - name: Check for Image Update and Open PR
         shell: bash
         env:
+          NAME: ${{ matrix.name }}
+          WORKFLOW_FILE: ${{ matrix.workflow_file }}
+          IMAGE_PATH: ${{ matrix.image_path }}
           GIT_AUTHOR_NAME: github-actions[bot]
           GIT_COMMITTER_NAME: github-actions[bot]
           GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
@@ -40,22 +53,30 @@ jobs:
             exit 1
           fi
 
-          image=ghcr.io/flathub-infra/flatpak-external-data-checker
-          workflow_file=.github/workflows/update-manifest.yml
+          value=$(yq "$IMAGE_PATH" "$WORKFLOW_FILE")
+          line=$(yq "$IMAGE_PATH | line" "$WORKFLOW_FILE")
+          ref=${value#docker://}
 
-          pinned_digest=$(grep -oP 'flatpak-external-data-checker:latest@\Ksha256:[0-9a-f]{64}' "$workflow_file" | head -n 1 || true)
-          latest_digest=$(docker buildx imagetools inspect "$image:latest" --format '{{.Manifest.Digest}}')
-
-          if [[ -z $pinned_digest || -z $latest_digest ]]
+          if [[ ! $ref =~ ^([^@[:space:]]+:[^@/[:space:]]+)@(sha256:[0-9a-f]{64})$ ]]
           then
-            echo '::error::Could not determine pinned or latest image digest.'
+            echo "::error::Expected exactly one pinned image at $IMAGE_PATH in $WORKFLOW_FILE."
+            exit 1
+          fi
+
+          tagged_image=${BASH_REMATCH[1]}
+          pinned_digest=${BASH_REMATCH[2]}
+          latest_digest=$(docker buildx imagetools inspect "$tagged_image" --format '{{.Manifest.Digest}}')
+
+          if [[ ! $latest_digest =~ ^sha256:[0-9a-f]{64}$ ]]
+          then
+            echo '::error::Could not determine the latest image digest.'
             exit 1
           fi
 
           echo "Pinned digest: $pinned_digest"
           echo "Latest digest: $latest_digest"
 
-          sed -i "s/\(flatpak-external-data-checker:latest@\)sha256:[0-9a-f]\{64\}/\1$latest_digest/" "$workflow_file"
+          sed -i "${line}s/$pinned_digest/$latest_digest/" "$WORKFLOW_FILE"
 
           if git diff --quiet
           then
@@ -64,7 +85,7 @@ jobs:
           fi
 
           short_digest=${latest_digest:7:12}
-          branch=github-actions/flatpak-external-data-checker-$short_digest
+          branch=github-actions/$NAME-$short_digest
 
           if [[ -n $(gh pr list --head "$branch" --state all --json number --jq '.[].number') ]]
           then
@@ -73,7 +94,7 @@ jobs:
           fi
 
           git checkout -b "$branch"
-          git commit -a -m "chore: bump flatpak-external-data-checker image to sha256:$short_digest"
+          git commit -a -m "chore: bump $NAME image to sha256:$short_digest"
           git push -f origin "$branch"
 
           gh pr create \
