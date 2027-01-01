@@ -1,0 +1,38 @@
+{
+  "name": "ControllerBuddy-Flatpak",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+  },
+  "containerEnv": {
+    "DBUS_SESSION_BUS_ADDRESS": "unix:path=/run/user/1000/dbus-session",
+    "VNC_RESOLUTION": "1920x1080",
+    "XDG_RUNTIME_DIR": "/run/user/1000"
+  },
+  "appPort": [
+    "127.0.0.1:5901:5901",
+    "127.0.0.1:6080:6080"
+  ],
+  "forwardPorts": [
+    5901,
+    6080
+  ],
+  "portsAttributes": {
+    "5901": {
+      "label": "VNC Server",
+      "onAutoForward": "silent"
+    },
+    "6080": {
+      "label": "noVNC"
+    }
+  },
+  "runArgs": [
+    "--privileged",
+    "--security-opt=label=disable"
+  ],
+  "onCreateCommand": "sudo install -d -m 700 -o \"$(id -un)\" -g \"$(id -gn)\" \"$XDG_RUNTIME_DIR\" && rm -f /run/user/1000/dbus-session && dbus-daemon --session --fork --address=\"$DBUS_SESSION_BUS_ADDRESS\" && flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo && flatpak install --user --noninteractive flathub org.flatpak.Builder",
+  "updateContentCommand": "git submodule update --init && flatpak run org.flatpak.Builder --user --install-deps-from=flathub --install-deps-only build de.bwravencl.ControllerBuddy.yml",
+  "postStartCommand": "sudo install -d -m 700 -o \"$(id -un)\" -g \"$(id -gn)\" \"$XDG_RUNTIME_DIR\" && (flatpak --user remote-list >/dev/null 2>&1 || (rm -f /run/user/1000/dbus-session && dbus-daemon --session --fork --address=\"$DBUS_SESSION_BUS_ADDRESS\"))"
+}

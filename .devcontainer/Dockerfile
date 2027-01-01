@@ -1,0 +1,6 @@
+FROM mcr.microsoft.com/devcontainers/base:debian@sha256:41ff7ce12ec45f2704f27a6e091831186ad922ec8112e6339425bfefdf5a70f9
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    dbus \
+    flatpak \
+    && rm -rf /var/lib/apt/lists/*

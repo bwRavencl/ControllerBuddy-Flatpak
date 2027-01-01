@@ -92,6 +92,54 @@ Use the following commands (replace `<profile.json>` with the ControllerBuddy pr
 | `dosbox.conf`       | Path of the DOSBox configuration file                            |
 | `mouse_sensitivity` | Optional floating-point value setting the scale for mouse motion |
 
+## 🛠️ Development
+
+The project includes a [dev container](https://containers.dev) configuration with [Flatpak Builder](https://github.com/flathub/org.flatpak.Builder).
+
+To use the container with the [dev container CLI](https://github.com/devcontainers/cli), follow these steps:
+
+1. Create and start the container:
+
+    ```sh
+    devcontainer up
+    ```
+
+2. To build and install the Flatpak:
+
+    ```sh
+    devcontainer exec flatpak run org.flatpak.Builder \
+      --force-clean --user --install-deps-from=flathub --repo=repo --install \
+      build de.bwravencl.ControllerBuddy.yml
+    ```
+
+3. Launch the installed app (accessible via noVNC at <http://127.0.0.1:6080>):
+
+    ```sh
+    devcontainer exec flatpak de.bwravencl.ControllerBuddy
+    ```
+
+4. To create a `.flatpak` bundle from the build:
+
+    ```sh
+    devcontainer exec flatpak build-bundle \
+      --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo \
+      repo ControllerBuddy.flatpak de.bwravencl.ControllerBuddy
+    ```
+
+5. Lint the manifest:
+
+    ```sh
+    devcontainer exec flatpak run --command=flatpak-builder-lint \
+      org.flatpak.Builder manifest de.bwravencl.ControllerBuddy.yml
+    ```
+
+6. Lint the repository created in step 2:
+
+    ```sh
+    devcontainer exec flatpak run --command=flatpak-builder-lint \
+      org.flatpak.Builder repo repo
+    ```
+
 ## ⚖️ License
 
 [CC0 1.0 Universal](LICENSE)
